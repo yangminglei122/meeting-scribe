@@ -1,0 +1,30 @@
+import { Plugin, TFile } from 'obsidian';
+import { MeetingScribeSettings } from './settings';
+import { TranscriptionProvider } from './providers/index';
+import { AISummarizer } from './summarizer';
+export default class MeetingScribePlugin extends Plugin {
+    settings: MeetingScribeSettings;
+    transcriber: TranscriptionProvider | null;
+    summarizer: AISummarizer;
+    currentTranscript: string;
+    currentSummary: string;
+    currentTopic: string;
+    lastSummaryTimestamp: number;
+    summaryTimer: number | null;
+    activeNote: TFile | null;
+    onload(): Promise<void>;
+    private migrateOldSettings;
+    promptAndStartMeeting(): Promise<void>;
+    private getTranscriptionConfig;
+    private validateTranscriptionConfig;
+    createMeetingNote(): Promise<void>;
+    appendToActiveNote(content: string): Promise<void>;
+    generatePeriodicSummary(transcript: string): Promise<void>;
+    forceGenerateSummary(transcript?: string): Promise<void>;
+    stopMeeting(): Promise<void>;
+    activateTranscriptView(): Promise<void>;
+    onunload(): void;
+    loadSettings(): Promise<void>;
+    saveSettings(): Promise<void>;
+    private showInputModal;
+}

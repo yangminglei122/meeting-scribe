@@ -1,0 +1,13 @@
+{
+  "id": "meeting-scribe",
+  "name": "Meeting Scribe",
+  "version": "2.2.0",
+  "minAppVersion": "1.4.0",
+  "description": "实时会议转录 + AI纪要生成（支持多模型转录和麦克风选择）",
+  "author": "Your Name",
+  "authorUrl": "https://github.com/yourname",
+  "isDesktopOnly": true,
+  "fundingUrl": {
+    "Buy Me a Coffee": "https://buymeacoffee.com/yourname"
+  }
+}
